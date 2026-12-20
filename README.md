@@ -7,6 +7,7 @@ Pagină web statică (un singur `index.html`, fără build) cu profilul academic
 - Textele sunt direct în `index.html`.
 - Lista de publicații este în blocul `<script id="data" type="application/json">` din `index.html` (câte un obiect `{c: categorie, t: text, u: link, y: an}`).
 - Fotografia: `daniel-hunyadi.jpg`.
+- Versiunea în engleză este în `en/index.html` (aceeași structură, texte traduse). Când modifici un text în română, actualizează-l și acolo.
 
 ## Publicare
 
