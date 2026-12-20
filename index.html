@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daniel Hunyadi</title>
-<meta name="claude:search" content="Pagină web personală academică și profesională, cu fotografie, roluri curente, experiență, proiecte de cercetare, cărți și o listă filtrabilă de publicații științifice. Vizitatorul poate căuta lucrări și le poate filtra după tipul de indexare. Aspect modern, alb cu albastru închis și accente turcoaz, titluri Space Grotesk. Asemănătoare unei pagini de profil de cadru universitar sau unui CV online.">
+<meta name="claude:search" content="Pagină web personală academică și profesională, cu fotografie, roluri curente, experiență, proiecte de cercetare, cărți, certificări și o listă filtrabilă de publicații științifice. Vizitatorul poate căuta lucrări și le poate filtra după tipul de indexare. Aspect modern, alb cu albastru închis și accente turcoaz, titluri Space Grotesk. Asemănătoare unei pagini de profil de cadru universitar sau unui CV online.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -96,6 +96,11 @@ header .lead{font-size:clamp(17px,1.6vw,20px);color:#dbe6fe;max-width:34em;margi
 .pubs a{overflow-wrap:anywhere}
 .pubs mark{background:color-mix(in srgb,var(--tl) 22%,transparent);color:inherit}
 
+.certs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.certs li{background:var(--soft);padding:16px 20px;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px}
+.certs .y{font-family:"Space Grotesk",Inter,system-ui,sans-serif;color:var(--tl);font-weight:600}
+.certs b{font-weight:600;display:block;line-height:1.35}
+.certs span{color:var(--mute);font-size:14px}
 .books{list-style:none;margin:0;padding:0;display:grid;gap:0}
 .books li{padding:14px 0;border-top:1px solid var(--rule)}
 .books b{font-weight:600}
@@ -120,6 +125,7 @@ footer small{display:block;margin-top:40px;color:#93b4fd;font-size:14px}
       <a href="#proiecte">Proiecte</a>
       <a href="#publicatii">Publicații</a>
       <a href="#carti">Cărți</a>
+      <a href="#certificari">Certificări</a>
       <a href="#contact">Contact</a>
     </div>
   </div>
@@ -197,10 +203,8 @@ footer small{display:block;margin-top:40px;color:#93b4fd;font-size:14px}
       <ul class="tags">
         <li>PLOS One</li><li>Mathematics (MDPI)</li><li>Applied Sciences (MDPI)</li><li>Electronics (MDPI)</li><li>IJDMMM</li><li>IJACSA</li><li>IJER</li><li>IJECA</li>
       </ul>
-      <p class="lbl">Certificări recente</p>
-      <ul class="tags">
-        <li>Autonomous Decision-Making with Agentic AI (2025)</li><li>Agentic AI in Multi-Agent Systems (2025)</li><li>Reimagine SDLC with AI (2025)</li><li>SAFe Advanced Scrum Master (2022)</li><li>Cybersecurity in universities, Fulbright (2021–2022)</li>
-      </ul>
+      <p class="lbl">Certificări</p>
+      <p style="margin:0"><a href="#certificari">36 certificări și cursuri de formare, de la Agentic AI la securitate cibernetică și SAFe</a></p>
     </div>
   </div>
 </section>
@@ -234,6 +238,13 @@ footer small{display:block;margin-top:40px;color:#93b4fd;font-size:14px}
       <h2>Capitole în volume</h2>
       <ol class="books" id="chap"></ol>
     </div>
+  </div>
+</section>
+
+<section class="band soft" id="certificari">
+  <div class="wrap">
+    <h2>Certificări și formări</h2>
+    <ul class="certs" id="certs"></ul>
   </div>
 </section>
 
@@ -314,6 +325,9 @@ const chap=[
 ];
 $('books').innerHTML=books.map(([t,m])=>`<li><b>${t}</b><span>${m}</span></li>`).join('');
 $('chap').innerHTML=chap.map(([t,m,u])=>`<li><b>${u?`<a href="${u}">${t}</a>`:t}</b><span>${m}</span></li>`).join('');
+
+const certs=[["Introduction to How AI Agents Augment Human Skills in the Workplace", "LinkedIn Learning", "2025", "https://www.linkedin.com/learning/certificates/a0610e63c26dfe2fc616c1b8c7b22a2850965eb5d38accb4dee926f67b9a9cf1"], ["Autonomous Decision-Making with Agentic AI", "NobleProg · ID 827663", "2025", "https://cert.nobleprog.com/authenticate"], ["Agentic AI in Multi-Agent Systems", "NobleProg · ID 817439", "2025", "https://cert.nobleprog.com/authenticate"], ["Reimagine Software Development Life Cycle (SDLC) with AI", "Udemy", "2025", "https://www.udemy.com/certificate/UC-f4f9119c-9bdc-4610-935e-bf201fca1b76/"], ["Integrating Azure DevOps with GitHub", "LinkedIn Learning", "2024", "https://www.linkedin.com/learning/certificates/e5e6271729164b9e33e7b005ecf88c7e433ce803452082e5f190db11e7fed332"], ["Leading with Emotional Intelligence", "LinkedIn Learning", "2024", "https://www.linkedin.com/learning/certificates/b647aa2cf030d43f9c13c0efbcb16173453affd810936698c2f24a7ca0e5508b"], ["The Cybersecurity Threat Landscape", "LinkedIn Learning", "2024", "https://www.linkedin.com/learning/certificates/ae076cc1b7b6dfb25561733ad621b8534b2c1b23c7dd82623352887524a1ae9e"], ["Cybersecurity Careers and Certifications", "LinkedIn Learning", "2024", "https://www.linkedin.com/learning/certificates/b3f65d054bfdcee9bf239695f307650e16f3ffe979b2a64d3772423a0f070400"], ["Introduction to Cybersecurity", "Cisco Networking Academy (Credly)", "2023", "https://www.credly.com/badges/1f1828f3-18d7-4e13-9bc2-2683d808dccc"], ["Networking Academy Learn-A-Thon 2023", "Cisco Networking Academy (Credly)", "2023", "https://www.credly.com/badges/1ec1d903-4a7c-4e07-bdfc-03344e72171a"], ["Build Your Cybersecurity Awareness Skills", "LinkedIn Learning", "2023", "https://www.linkedin.com/learning/certificates/228b2bcf21b03c5b9a252bb602629293e862c86ba229eb959e6203b26cfacb31"], ["Cybersecurity Awareness: Phishing Attacks", "LinkedIn Learning", "2023", "https://www.linkedin.com/learning/certificates/7ce8c09cc6f18084749d0d437eaf36bb0ba7473c4d46562a8a64e87fad2b7860"], ["Cybersecurity Awareness: Social Engineering", "LinkedIn Learning", "2023", "https://www.linkedin.com/learning/certificates/b48a4297aff279667771dc080dba264d421097d508a105aa88981be1dde28302"], ["Cybersecurity Awareness: Cloud Security", "LinkedIn Learning", "2023", "https://www.linkedin.com/learning/certificates/154b86dc9aed93ac092f9db873442502648733d1c4ffdb26787d6049d90ebbe6"], ["Cybersecurity Awareness: Cybersecurity Terminology", "LinkedIn Learning", "2023", "https://www.linkedin.com/learning/certificates/a8c8058d17687f584ac1b3464a045eb4da88ffcff76e8268117e42f3b7173725"], ["Cybersecurity at Work", "LinkedIn Learning", "2023", "https://www.linkedin.com/learning/certificates/25e45967300c5392604380bb133c6e3472c90f6cc01ed1461c0b6eb11e6b01b1"], ["Inclusive Leadership", "LinkedIn Learning", "2023", "https://www.linkedin.com/learning/certificates/fbd162731b90322b046afa0cd2e958bea04af4d2863f577dc270bb17e7a04526"], ["Project Leadership", "LinkedIn Learning", "2023", "https://www.linkedin.com/learning/certificates/935df10663973c96e341bbe0295d72d18ee0547816e482496694f78849943715"], ["Transitioning from Waterfall to Agile Project Management", "LinkedIn Learning", "2023", "https://www.linkedin.com/learning/certificates/ced31f5ccd44042fc5d1d5e15abb7c8025c216b9149f26f8c1f0fa455eab7d5f"], ["Agile Project Leadership", "LinkedIn Learning", "2023", "https://www.linkedin.com/learning/certificates/a3943b08e8af77a6898fd872d8d0c9c779019aad9cf52b2771f85545eda36dea"], ["Kubernetes", "LinkedIn Learning", "2023", "https://www.linkedin.com/learning/certificates/c8ff26cf4ffe6697e44f9e1c5efe6093674314c8fc0039d33639bd6e61fc4bbb"], ["SAFe Advanced Scrum Master", "Scaled Agile (Credly) · ID 40699356-2691", "2022", "https://www.credly.com/badges/23dcc1a6-6ce2-4741-a680-55d6204554e3"], ["Cybersecurity in universities", "Fulbright și World Learning", "2021–2022", ""], ["Project Management Fundamentals", "RMC Project Management, Cluj-Napoca", "2019", ""], ["Awareness training and quality assurance in distance learning", "Universitatea Spiru Haret, POSDRU/86/1.2/S/60720", "2013", ""], ["Using ID/IFR and ICT platforms in planning, organizing and ongoing educational process", "ULBS, POSDRU/86/1.2/S/61878", "2012", ""], ["Quality management: principles, indicators and quality criteria for ID/IFR", "ULBS, POSDRU/86/1.2/S/61878", "2012", ""], ["School Management", "ULBS, POSDRU/86/1.2/S/62689", "2011–2012", ""], ["SAP ERP", "ULBS, POSDRU/86/1.2/S/62689", "2011–2012", ""], ["Editing ID/IFR material: printed and electronic study materials with interactive and multimedia technologies", "ULBS, POSDRU/86/1.2/S/61878", "2011", ""], ["Introduction to ID/IFR technologies and eLearning, Blended Learning, Open and Distance Learning", "ULBS, POSDRU/86/1.2/S/61878", "2011", ""], ["Training & Programming Lotus Domino", "IBM și Universitatea din București", "2006", ""], ["Content Manager for DB2", "IBM și Universitatea din București", "2006", ""], ["Methodology, concepts and principles – Rational", "IBM și Universitatea din București", "2006", ""], ["IBM Content Manager API Programming", "IBM și Universitatea din București", "2005", ""], ["Rational Tool", "IBM și Universitatea din București", "2005", ""]];
+$('certs').innerHTML=certs.map(([t,o,y,u])=>`<li><span class="y">${y}</span><div><b>${u?`<a href="${u}">${t}</a>`:t}</b><span>${o}</span></div></li>`).join('');
 
 const pubs=JSON.parse($('data').textContent);
 const cats=[...new Set(pubs.map(p=>p.c))];
